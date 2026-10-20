@@ -1,0 +1,16 @@
+{
+  "TIFA-LEATHER_GLOVE.description": "アタックがヒットするごとに[gold]コンボ[/gold]を獲得する。[gold]気[/gold]はレベル6まで解放可能。",
+  "TIFA-LEATHER_GLOVE.title": "レザーグローブ",
+  "TIFA-METAL_KNUCKLE.description": "[gold]気[/gold]を獲得するたびに、[gold]活力[/gold]3を得る。",
+  "TIFA-METAL_KNUCKLE.title": "メタルナックル",
+  "TIFA-MYTHRIL_CLAWS.description": "[gold]気[/gold]を獲得するたびに、3[gold]ブロック[/gold]を得る。",
+  "TIFA-MYTHRIL_CLAWS.title": "ミスリルクロー",
+  "TIFA-POWERSOUL.description": "戦闘開始時に[gold]リミットゲージ[/gold]20を追加で獲得する。",
+  "TIFA-POWERSOUL.title": "オーバーソウル",
+  "TIFA-PREMIUM_HEART.description": "アタックがヒットするごとに[gold]コンボ[/gold]を獲得し、アタックカードをプレイすると[gold]コンボ[/gold]1を追加で獲得する。[gold]気[/gold]はレベル8まで解放可能。",
+  "TIFA-PREMIUM_HEART.title": "プレミアムハート",
+  "TIFA-PURPLE_PAIN.description": "戦闘開始時に[gold]気[/gold]を1獲得する。",
+  "TIFA-PURPLE_PAIN.title": "グランドグラブ",
+  "TIFA-SONIC_STRIKERS.description": "[gold]リミットブレイク[/gold]をアップグレードする。",
+  "TIFA-SONIC_STRIKERS.title": "ソニックフィスト"
+}

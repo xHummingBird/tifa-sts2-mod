@@ -304,7 +304,7 @@ public abstract class ComboRelicBase : TifaRelic
         }
 
         await SyncChiPower(
-            null,
+            choiceContext,
             base.Owner.Creature,
             null);
     }
