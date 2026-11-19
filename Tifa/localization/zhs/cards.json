@@ -1,5 +1,5 @@
 {
-  "TIFA-STRIKE_TIFA.description": "造成 {Damage:diff()} 点伤害，重复 {Repeat:diff()} 次。",
+  "TIFA-STRIKE_TIFA.description": "造成 {Damage:diff()} 点伤害，重复 {HitCount:diff()} 次。",
   "TIFA-STRIKE_TIFA.title": "打击",
 
   "TIFA-DEFEND_TIFA.description": "获得 {Block:diff()} 点 [gold]格挡[/gold]。",
@@ -23,7 +23,7 @@
   "TIFA-KICK.description": "对 ALL 敌人造成 {Damage:diff()} 点伤害。\n获得等同于击中敌人数量的 [gold]连击[/gold]。",
   "TIFA-KICK.title": "踢击",
 
-  "TIFA-OVERPOWER.description": "造成 {Damage:diff()} 点伤害，重复 {Repeat:diff()} 次。\n{ChiIcon} [gold]2[/gold]：你的下一次攻击花费 0 点 {Energy:energyIcons()}。",
+  "TIFA-OVERPOWER.description": "造成 {Damage:diff()} 点伤害，重复 {HitCount:diff()} 次。\n{ChiIcon} [gold]2[/gold]：你的下一次攻击花费 0 点 {Energy:energyIcons()}。",
   "TIFA-OVERPOWER.title": "压制",
 
   "TIFA-PLASMA_KICK.description": "造成 {Damage:diff()} 点伤害。\n{ChiIcon} [gold]1[/gold]：抽 {Cards:diff()} 张牌。",
@@ -44,10 +44,10 @@
   "TIFA-FOCUSED_STRIKE.description": "造成 {CalculatedDamage:diff()} 点伤害。\n{ChiIcon} [gold]2[/gold]：额外造成 {ExtraDamage:diff()} 点伤害。",
   "TIFA-FOCUSED_STRIKE.title": "专注打击",
 
-  "TIFA-SONIC_COMBO.description": "造成 {Damage:diff()} 点伤害，重复 {Repeat:diff()} 次。",
+  "TIFA-SONIC_COMBO.description": "造成 {Damage:diff()} 点伤害，重复 {HitCount:diff()} 次。",
   "TIFA-SONIC_COMBO.title": "音速连击",
 
-  "TIFA-ZANGAN_COMBO.description": "造成 {Damage:diff()} 点伤害，重复 {Repeat:diff()} 次。\n本回合每打出一张攻击牌，此牌费用减少 1 点 {Energy:energyIcons()}。",
+  "TIFA-ZANGAN_COMBO.description": "造成 {Damage:diff()} 点伤害，重复 {HitCount:diff()} 次。\n本回合每打出一张攻击牌，此牌费用减少 1 点 {Energy:energyIcons()}。",
   "TIFA-ZANGAN_COMBO.title": "赞甘连击",
 
   "TIFA-BATTLE_TRANCE.description": "在本回合结束前，临时获得 2 点 {ChiIcon} 和 [gold]最大[/gold] {ChiIcon}。",
@@ -65,7 +65,7 @@
   "TIFA-UNBRIDLED_STRENGTH.description": "获得 1 点 {ChiIcon}。\n将你的 {ChiIcon} 上限提高 1 点。",
   "TIFA-UNBRIDLED_STRENGTH.title": "无拘力量",
 
-  "TIFA-QUICK_JAB.description": "造成 {Damage:diff()} 点伤害，重复 {Repeat:diff()} 次。\n施加 {VulnerablePower:diff()} 层 [gold]易伤[/gold]。",
+  "TIFA-QUICK_JAB.description": "造成 {Damage:diff()} 点伤害，重复 {HitCount:diff()} 次。\n施加 {VulnerablePower:diff()} 层 [gold]易伤[/gold]。",
   "TIFA-QUICK_JAB.title": "快速刺拳",
 
   "TIFA-CHI_BARRIER.description": "获得 {Block:diff()} 点 [gold]格挡[/gold]。\n每拥有 1 点 {ChiIcon}，额外获得 {BlockMultiplier:diff()} 点 [gold]格挡[/gold]。",
@@ -116,7 +116,7 @@
   "TIFA-COVER.description": "获得 {Block:diff()} 点 [gold]格挡[/gold]。",
   "TIFA-COVER.title": "掩护",
   
-  "TIFA-TRIPLE_STRIKE.description": "造成 {Damage:diff()} 点伤害，重复 {Repeat:diff()} 次。",
+  "TIFA-TRIPLE_STRIKE.description": "造成 {Damage:diff()} 点伤害，重复 {HitCount:diff()} 次。",
   "TIFA-TRIPLE_STRIKE.title": "三重打击",
 
   "TIFA-CHI_TRAP.description": "对 ALL 敌人造成 {CalculatedDamage:diff()} 点伤害。\n每拥有 1 点 {ChiIcon}，额外造成 {ExtraDamage:diff()} 点伤害。",
@@ -134,22 +134,22 @@
   "TIFA-SYNCHRO_CYCLONE.description": "造成 {Damage:diff()} 点伤害。\n你手牌中的所有 [gold]技能[/gold] 本回合花费 0 点 {Energy:energyIcons()}。",
   "TIFA-SYNCHRO_CYCLONE.title": "同步旋风",
 
-  "TIFA-STARSHOWER.description": "造成 {Damage:diff()} 点伤害，重复 {Repeat:diff()} 次。\n{ChiIcon} [gold]2[/gold]：获得 {VigorPower:diff()} 点 [gold]活力[/gold]。",
+  "TIFA-STARSHOWER.description": "造成 {Damage:diff()} 点伤害，重复 {HitCount:diff()} 次。\n{ChiIcon} [gold]2[/gold]：获得 {VigorPower:diff()} 点 [gold]活力[/gold]。",
   "TIFA-STARSHOWER.title": "流星雨",
   
   "TIFA-MOONSAULT_KICK.description": "造成 {Damage:diff()} 点伤害。\n获得 {Limit:diff()} 点 [gold]极限值[/gold]。",
   "TIFA-MOONSAULT_KICK.title": "月面空翻踢",
 
-  "TIFA-FEINT.description": "造成 {Damage:diff()} 点伤害，重复 {Repeat:diff()} 次。\n若这是本回合打出的第一张牌，则施加 {WeakPower:diff()} 层 [gold]虚弱[/gold]。",
+  "TIFA-FEINT.description": "造成 {Damage:diff()} 点伤害，重复 {HitCount:diff()} 次。\n若这是本回合打出的第一张牌，则施加 {WeakPower:diff()} 层 [gold]虚弱[/gold]。",
   "TIFA-FEINT.title": "佯攻",
 
-  "TIFA-TRINITY_STRIKE.description": "对随机敌人造成 {Damage:diff()} 点伤害，重复 {Repeat:diff()} 次。",
+  "TIFA-TRINITY_STRIKE.description": "对随机敌人造成 {Damage:diff()} 点伤害，重复 {HitCount:diff()} 次。",
   "TIFA-TRINITY_STRIKE.title": "三位一体打击",
 
   "TIFA-PUNISHING_STRIKE.description": "造成 {Damage:diff()} 点伤害。\n若敌人处于 [gold]易伤[/gold] 状态，则造成双倍伤害。",
   "TIFA-PUNISHING_STRIKE.title": "惩罚打击",
 
-  "TIFA-FAKEOUT_PUNCH.description": "造成 {Damage:diff()} 点伤害，重复 {Repeat:diff()} 次。\n施加 {VulnerablePower:diff()} 层 [gold]易伤[/gold]。",
+  "TIFA-FAKEOUT_PUNCH.description": "造成 {Damage:diff()} 点伤害，重复 {HitCount:diff()} 次。\n施加 {VulnerablePower:diff()} 层 [gold]易伤[/gold]。",
   "TIFA-FAKEOUT_PUNCH.title": "虚晃一拳",
 
   "TIFA-DEFENSIVE_STANCE.description": "获得 {Block:diff()} 点 [gold]格挡[/gold]。\n{ChiIcon} [gold]2[/gold]：下回合获得 {Block:diff()} 点 [gold]格挡[/gold]。",

@@ -1,5 +1,5 @@
 {
-  "TIFA-STRIKE_TIFA.description": "Deal {Damage:diff()} damage {Repeat:diff()} times.",
+  "TIFA-STRIKE_TIFA.description": "Deal {Damage:diff()} damage {HitCount:diff()} times.",
   "TIFA-STRIKE_TIFA.title": "Strike",
 
   "TIFA-DEFEND_TIFA.description": "Gain {Block:diff()} [gold]Block[/gold].",
@@ -23,7 +23,7 @@
   "TIFA-KICK.description": "Deal {Damage:diff()} damage to ALL enemies. \nGain [gold]Combo[/gold] equal to number of enemies hit.",
   "TIFA-KICK.title": "Kick",
 
-  "TIFA-OVERPOWER.description": "Deal {Damage:diff()} damage {Repeat:diff()} times. \n{ChiIcon} [gold]2[/gold]: Your next attack costs 0 {Energy:energyIcons()}.",
+  "TIFA-OVERPOWER.description": "Deal {Damage:diff()} damage {HitCount:diff()} times. \n{ChiIcon} [gold]2[/gold]: Your next attack costs 0 {Energy:energyIcons()}.",
   "TIFA-OVERPOWER.title": "Overpower",
 
   "TIFA-PLASMA_KICK.description": "Deal {Damage:diff()} damage. \n{ChiIcon} [gold]1[/gold]: Draw {Cards:diff()} {Cards:plural:card|cards}.",
@@ -44,10 +44,10 @@
   "TIFA-FOCUSED_STRIKE.description": "Deal {CalculatedDamage:diff()} damage. \n{ChiIcon} [gold]2[/gold]: Deal {ExtraDamage:diff()} additional damage.",
   "TIFA-FOCUSED_STRIKE.title": "Focused Strike",
 
-  "TIFA-SONIC_COMBO.description": "Deal {Damage:diff()} damage {Repeat:diff()} times.",
+  "TIFA-SONIC_COMBO.description": "Deal {Damage:diff()} damage {HitCount:diff()} times.",
   "TIFA-SONIC_COMBO.title": "Sonic Combo",
 
-  "TIFA-ZANGAN_COMBO.description": "Deal {Damage:diff()} damage {Repeat:diff()} times. \nCost 1 less {Energy:energyIcons()} for each Attack played this turn.",
+  "TIFA-ZANGAN_COMBO.description": "Deal {Damage:diff()} damage {HitCount:diff()} times. \nCost 1 less {Energy:energyIcons()} for each Attack played this turn.",
   "TIFA-ZANGAN_COMBO.title": "Zangan Combo",
 
   "TIFA-BATTLE_TRANCE.description": "Temporarily gain 2 {ChiIcon} and [gold]Maximum[/gold] {ChiIcon} until the end of the turn.",
@@ -65,7 +65,7 @@
   "TIFA-UNBRIDLED_STRENGTH.description": "Gain 1 {ChiIcon}. \nIncrease your maximum {ChiIcon} by 1.",
   "TIFA-UNBRIDLED_STRENGTH.title": "Unbridled Strength",
 
-  "TIFA-QUICK_JAB.description": "Deal {Damage:diff()} damage {Repeat:diff()} times. \nApply {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
+  "TIFA-QUICK_JAB.description": "Deal {Damage:diff()} damage {HitCount:diff()} times. \nApply {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
   "TIFA-QUICK_JAB.title": "Quick Jab",
 
   "TIFA-CHI_BARRIER.description": "Gain {Block:diff()} [gold]Block[/gold]. \nGain {BlockMultiplier:diff()} additional [gold]Block[/gold] for each {ChiIcon}.",
@@ -116,7 +116,7 @@
   "TIFA-COVER.description": "Gain {Block:diff()} [gold]Block[/gold].",
   "TIFA-COVER.title": "Cover",
   
-  "TIFA-TRIPLE_STRIKE.description": "Deal {Damage:diff()} damage {Repeat:diff()} times.",
+  "TIFA-TRIPLE_STRIKE.description": "Deal {Damage:diff()} damage {HitCount:diff()} times.",
   "TIFA-TRIPLE_STRIKE.title": "Triple Strike",
 
   "TIFA-CHI_TRAP.description": "Deal {CalculatedDamage:diff()} damage to ALL enemies. \nDeal {ExtraDamage:diff()} additional damage for each {ChiIcon} you have.",
@@ -134,22 +134,22 @@
   "TIFA-SYNCHRO_CYCLONE.description": "Deal {Damage:diff()} damage. \nAll [gold]Skills[/gold] in your hand cost 0 {Energy:energyIcons()} this turn.",
   "TIFA-SYNCHRO_CYCLONE.title": "Synchro Cyclone",
 
-  "TIFA-STARSHOWER.description": "Deal {Damage:diff()} damage {Repeat:diff()} times. \nGain {VigorPower:diff()} [gold]Vigor[/gold].",
+  "TIFA-STARSHOWER.description": "Deal {Damage:diff()} damage {HitCount:diff()} times. \nGain {VigorPower:diff()} [gold]Vigor[/gold].",
   "TIFA-STARSHOWER.title": "Starshower",
   
   "TIFA-MOONSAULT_KICK.description": "Deal {Damage:diff()} damage. \nGain {Limit:diff()} [gold]Limit[/gold].",
   "TIFA-MOONSAULT_KICK.title": "Moonsault Kick",
 
-  "TIFA-FEINT.description": "Deal {Damage:diff()} damage {Repeat:diff()} times. \nIf this is the first card you play, apply {WeakPower:diff()} [gold]Weak[/gold].",
+  "TIFA-FEINT.description": "Deal {Damage:diff()} damage {HitCount:diff()} times. \nIf this is the first card you play, apply {WeakPower:diff()} [gold]Weak[/gold].",
   "TIFA-FEINT.title": "Feint",
 
-  "TIFA-TRINITY_STRIKE.description": "Deal {Damage:diff()} damage to a random enemy {Repeat:diff()} times.",
+  "TIFA-TRINITY_STRIKE.description": "Deal {Damage:diff()} damage to a random enemy {HitCount:diff()} times.",
   "TIFA-TRINITY_STRIKE.title": "Trinity Strike",
 
   "TIFA-PUNISHING_STRIKE.description": "Deal {Damage:diff()} damage. \nIf the enemy is [gold]Vulnerable[/gold], deal double damage.",
   "TIFA-PUNISHING_STRIKE.title": "Punishing Strike",
 
-  "TIFA-FAKEOUT_PUNCH.description": "Deal {Damage:diff()} damage {Repeat:diff()} times. \nApply {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
+  "TIFA-FAKEOUT_PUNCH.description": "Deal {Damage:diff()} damage {HitCount:diff()} times. \nApply {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
   "TIFA-FAKEOUT_PUNCH.title": "Fakeout Punch",
 
   "TIFA-DEFENSIVE_STANCE.description": "Gain {Block:diff()} [gold]Block[/gold]. \n{ChiIcon} [gold]2[/gold]: Next turn, gain {Block:diff()} [gold]Block[/gold].",

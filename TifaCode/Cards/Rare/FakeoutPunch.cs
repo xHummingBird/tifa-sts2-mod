@@ -16,7 +16,7 @@ public class FakeoutPunch() : TifaCard(0, CardType.Attack,
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(6m, ValueProp.Move),
-        new RepeatVar(2),
+        new HitCountVar(2),
         new PowerVar<VulnerablePower>(1)
     ];
     
@@ -45,7 +45,7 @@ public class FakeoutPunch() : TifaCard(0, CardType.Attack,
                 "hit"
             );
             await DamageCmd.Attack(damage).FromCard(this, play).Targeting(play.Target)
-                .WithValueProp(ValueProp.Unpowered)
+                .WithValueProp(ValueProp.Unpowered | ValueProp.Move)
                 .WithHitFx(null, "res://Tifa/sfx/punch_hit_1.wav")
                 .Execute(choiceContext);
             SfxCmd.Play("res://Tifa/sfx/punch_swing_2.wav");
@@ -60,7 +60,7 @@ public class FakeoutPunch() : TifaCard(0, CardType.Attack,
            
         }
         else
-            await CommonActions.CardAttack(this, play.Target, hitCount: DynamicVars.Repeat.IntValue)
+            await CommonActions.CardAttack(this, play.Target, hitCount: DynamicVars.HitCount.IntValue)
                 .WithHitFx(null, "res://Tifa/sfx/punch_hit_1.wav")
                 .Execute(choiceContext);
         await PowerCmd.Apply<VulnerablePower>(choiceContext, play.Target, DynamicVars.Vulnerable.BaseValue, base.Owner.Creature, this);

@@ -19,7 +19,7 @@ public class ZanganCombo() : TifaCard(3, CardType.Attack,
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(5m, ValueProp.Move),
-        new RepeatVar(4),
+        new HitCountVar(4),
         new EnergyVar(1)
     ];
 
@@ -44,7 +44,7 @@ public class ZanganCombo() : TifaCard(3, CardType.Attack,
                 "hit"
             );
             await DamageCmd.Attack(damage).FromCard(this, play).Targeting(play.Target)
-                .WithValueProp(ValueProp.Unpowered)
+                .WithValueProp(ValueProp.Unpowered | ValueProp.Move)
                 .WithHitFx(null, "res://Tifa/sfx/punch_hit_1.wav")
                 .Execute(choiceContext);
             
@@ -55,7 +55,7 @@ public class ZanganCombo() : TifaCard(3, CardType.Attack,
                 "hit"
             );
             await DamageCmd.Attack(damage).FromCard(this, play).Targeting(play.Target)
-                .WithValueProp(ValueProp.Unpowered)
+                .WithValueProp(ValueProp.Unpowered | ValueProp.Move)
                 .WithHitFx(null, "res://Tifa/sfx/punch_hit_2.wav")
                 .Execute(choiceContext);
             AudioHelper.PlayRandomAttackHard();
@@ -67,7 +67,7 @@ public class ZanganCombo() : TifaCard(3, CardType.Attack,
                 "hit"
             );
             await DamageCmd.Attack(damage).FromCard(this, play).Targeting(play.Target)
-                .WithValueProp(ValueProp.Unpowered)
+                .WithValueProp(ValueProp.Unpowered | ValueProp.Move)
                 .WithHitFx(null, "res://Tifa/sfx/kick_hit_1.wav")
                 .Execute(choiceContext);
             AudioHelper.PlayRandomLastHit();
@@ -80,7 +80,7 @@ public class ZanganCombo() : TifaCard(3, CardType.Attack,
             await tifa.Retreat(ownerCreature);
         }
         else
-            await CommonActions.CardAttack(this, play.Target, hitCount: DynamicVars.Repeat.IntValue)
+            await CommonActions.CardAttack(this, play.Target, hitCount: DynamicVars.HitCount.IntValue)
                 .WithHitFx("null", "res://Tifa/sfx/punch_hit_1.wav")
                 .Execute(choiceContext);
         CenterCardCinematic.End(RunManager.Instance.NetService.NetId);

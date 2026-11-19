@@ -371,7 +371,7 @@ public abstract class ComboRelicBase : TifaRelic
         if (dynamicVars == null)
             return null;
 
-        object? repeatVar = GetPropertyValue(dynamicVars, "Repeat");
+        object? repeatVar = GetPropertyValue(dynamicVars, "HitCount");
 
         if (repeatVar == null)
             return null;

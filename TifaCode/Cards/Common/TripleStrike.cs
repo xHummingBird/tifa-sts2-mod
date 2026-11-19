@@ -17,7 +17,7 @@ public class TripleStrike() : TifaCard(1, CardType.Attack,
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(2m, ValueProp.Move),
-        new RepeatVar(3)
+        new HitCountVar(3)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
@@ -40,7 +40,7 @@ public class TripleStrike() : TifaCard(1, CardType.Attack,
                 "hit"
             );
             await DamageCmd.Attack(damage).FromCard(this, play).Targeting(play.Target)
-                .WithValueProp(ValueProp.Unpowered)
+                .WithValueProp(ValueProp.Unpowered | ValueProp.Move)
                 .WithHitFx(null, "res://Tifa/sfx/punch_hit_1.wav")
                 .Execute(choiceContext);
             SfxCmd.Play("res://Tifa/sfx/punch_swing_2.wav");
@@ -50,7 +50,7 @@ public class TripleStrike() : TifaCard(1, CardType.Attack,
                 "hit"
             );
             await DamageCmd.Attack(damage).FromCard(this, play).Targeting(play.Target)
-                .WithValueProp(ValueProp.Unpowered)
+                .WithValueProp(ValueProp.Unpowered | ValueProp.Move)
                 .WithHitFx(null, "res://Tifa/sfx/punch_hit_2.wav")
                 .Execute(choiceContext);
             AudioHelper.PlayRandomLastHit();
@@ -68,7 +68,7 @@ public class TripleStrike() : TifaCard(1, CardType.Attack,
             await Task.Delay((int)(0.087f * 1000f));
         }
         else
-            await CommonActions.CardAttack(this, play.Target, hitCount: DynamicVars.Repeat.IntValue)
+            await CommonActions.CardAttack(this, play.Target, hitCount: DynamicVars.HitCount.IntValue)
                 .WithHitFx("null", "res://Tifa/sfx/punch_hit_1.wav")
                 .Execute(choiceContext);
         CenterCardCinematic.End(RunManager.Instance.NetService.NetId);

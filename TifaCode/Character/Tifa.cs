@@ -29,6 +29,7 @@ using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.ValueProps;
 using Tifa.TifaCode.Cards.Basic;
 using Tifa.TifaCode.Relics;
+using Brace = Tifa.TifaCode.Cards.Basic.Brace;
 
 namespace Tifa.TifaCode.Character;
 

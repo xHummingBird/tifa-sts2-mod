@@ -16,7 +16,7 @@ public class TrinityStrike() : TifaCard(2, CardType.Attack,
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(4m, ValueProp.Move),
-        new RepeatVar(3)
+        new HitCountVar(3)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
@@ -33,13 +33,13 @@ public class TrinityStrike() : TifaCard(2, CardType.Attack,
             SfxCmd.Play("res://Tifa/sfx/punch_swing_1.wav");
             await Task.Delay((int)(0.033f * 1000f));
         }
-        await CommonActions.CardAttack(this, play.Target, hitCount: DynamicVars.Repeat.IntValue)
+        await CommonActions.CardAttack(this, play.Target, hitCount: DynamicVars.HitCount.IntValue)
             .WithHitFx(null, "res://Tifa/sfx/punch_hit_1.wav")
             .Execute(choiceContext);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Repeat.UpgradeValueBy(1m);
+        DynamicVars.HitCount.UpgradeValueBy(1m);
     }
 }
