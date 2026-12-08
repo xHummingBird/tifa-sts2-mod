@@ -12,7 +12,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 using Tifa.TifaCode.Extensions;
 using Tifa.TifaCode.Powers;
 
-namespace Tifa.TifaCode.Cards.Common;
+namespace Tifa.TifaCode.Cards.Uncommon;
 
 public class FocusedStrike() : TifaCard(2, CardType.Attack,
     CardRarity.Uncommon, TargetType.AnyEnemy)

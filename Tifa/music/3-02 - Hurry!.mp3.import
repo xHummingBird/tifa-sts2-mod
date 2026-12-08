@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://x3kgqalwus5g"
+path="res://.godot/imported/3-02 - Hurry!.mp3-f82a8283db1f1cc8b1499bd5b8c58a5e.mp3str"
+
+[deps]
+
+source_file="res://Tifa/music/3-02 - Hurry!.mp3"
+dest_files=["res://.godot/imported/3-02 - Hurry!.mp3-f82a8283db1f1cc8b1499bd5b8c58a5e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

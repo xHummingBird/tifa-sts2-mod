@@ -1,9 +1,11 @@
 ﻿using BaseLib.Extensions;
 using BaseLib.Utils;
+using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
@@ -26,63 +28,99 @@ public class ZanganCombo() : TifaCard(3, CardType.Attack,
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
         var ownerCreature = Owner?.Creature;
+
         CenterCardCinematic.Start(RunManager.Instance.NetService.NetId);
-        
+
         if (ownerCreature != null && Owner?.Character is Character.Tifa tifa)
         {
-            await tifa.DashTo(ownerCreature, play.Target, distance: 250f);
-            decimal damage = DynamicVars.Damage.PreviewValue;
             AudioHelper.PlayRandomAttack();
-            float duration = tifa.PlayAnimation(ownerCreature, "zangan_combo").total;
-            if (duration > 0f)
-                await Task.Delay((int)(0.134f * 1000f));
+
+            int hitIndex = 0;
+            Creature? currentTarget = null;
+
+            tifa.DashTo(
+                ownerCreature,
+                play.Target,
+                durationSeconds: 0.2f,
+                distance: 300f,
+                overrideAnim: "zangan_combo"
+            );
+
+            await Task.Delay(167);
+
             SfxCmd.Play("res://Tifa/sfx/punch_swing_1.wav");
-            await Task.Delay((int)(0.033f * 1000f));
-            tifa.PlayVfxOnTarget(
-                play.Target,
-                "res://Tifa/scenes/vfx/hit_yellow.tscn",
-                "hit"
-            );
-            await DamageCmd.Attack(damage).FromCard(this, play).Targeting(play.Target)
-                .WithValueProp(ValueProp.Unpowered | ValueProp.Move)
-                .WithHitFx(null, "res://Tifa/sfx/punch_hit_1.wav")
+
+            await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+                .WithHitCount(DynamicVars.HitCount.IntValue)
+                .FromCard(this, play)
+                .Targeting(play.Target)
+                .WithNoAttackerAnim()
+                .WithWaitBeforeHit(0.033f, 0.033f)
+                .WithHitVfxNode(target =>
+                {
+                    currentTarget = target;
+                    hitIndex++;
+                    return null;
+                })
+                .BeforeDamage(async () =>
+                {
+                    if (currentTarget == null)
+                        return;
+
+                    string vfx = "res://Tifa/scenes/vfx/hit_yellow.tscn";
+
+                    if (hitIndex == 1)
+                    {
+                        SfxCmd.Play("res://Tifa/sfx/punch_hit_1.wav");
+                    }
+                    else if (hitIndex == 2)
+                    {
+                        SfxCmd.Play("res://Tifa/sfx/punch_swing_2.wav");
+                        SfxCmd.Play("res://Tifa/sfx/punch_hit_2.wav");
+                    }
+                    else if (hitIndex == 3)
+                    {
+                        await Task.Delay(434);
+
+                        AudioHelper.PlayRandomAttackHard();
+
+                        SfxCmd.Play("res://Tifa/sfx/kick_down.wav");
+                        SfxCmd.Play("res://Tifa/sfx/kick_hit_1.wav");
+
+                        vfx = "res://Tifa/scenes/vfx/hit_blue.tscn";
+                    }
+                    else if (hitIndex == 4)
+                    {
+                        await Task.Delay(200);
+
+                        AudioHelper.PlayRandomLastHit();
+
+                        SfxCmd.Play("res://Tifa/sfx/kick_up.wav");
+                        SfxCmd.Play("res://Tifa/sfx/kick_critical_3.wav");
+                    }
+
+                    tifa.PlayVfxOnTarget(
+                        currentTarget,
+                        vfx,
+                        "hit"
+                    );
+                })
                 .Execute(choiceContext);
-            
-            SfxCmd.Play("res://Tifa/sfx/punch_swing_2.wav");
-            tifa.PlayVfxOnTarget(
-                play.Target,
-                "res://Tifa/scenes/vfx/hit_yellow.tscn",
-                "hit"
-            );
-            await DamageCmd.Attack(damage).FromCard(this, play).Targeting(play.Target)
-                .WithValueProp(ValueProp.Unpowered | ValueProp.Move)
-                .WithHitFx(null, "res://Tifa/sfx/punch_hit_2.wav")
-                .Execute(choiceContext);
-            AudioHelper.PlayRandomAttackHard();
-            await Task.Delay((int)(0.2f * 1000f));
-            SfxCmd.Play("res://Tifa/sfx/kick_down.wav");
-            tifa.PlayVfxOnTarget(
-                play.Target,
-                "res://Tifa/scenes/vfx/hit_blue.tscn",
-                "hit"
-            );
-            await DamageCmd.Attack(damage).FromCard(this, play).Targeting(play.Target)
-                .WithValueProp(ValueProp.Unpowered | ValueProp.Move)
-                .WithHitFx(null, "res://Tifa/sfx/kick_hit_1.wav")
-                .Execute(choiceContext);
-            AudioHelper.PlayRandomLastHit();
-            await Task.Delay((int)(0.153f * 1000f));
-            SfxCmd.Play("res://Tifa/sfx/kick_up.wav");
-            await CommonActions.CardAttack(this, play.Target)
-                .WithHitFx(null, "res://Tifa/sfx/kick_critical_3.wav")
-                .Execute(choiceContext);
-            await Task.Delay((int)(0.287f * 1000f));
-            await tifa.Retreat(ownerCreature);
+
+            await Task.Delay(100);
+            await tifa.Retreat(ownerCreature, duration: 0.2F);
         }
         else
-            await CommonActions.CardAttack(this, play.Target, hitCount: DynamicVars.HitCount.IntValue)
-                .WithHitFx("null", "res://Tifa/sfx/punch_hit_1.wav")
-                .Execute(choiceContext);
+        {
+            await CommonActions.CardAttack(
+                this,
+                play.Target,
+                hitCount: DynamicVars.HitCount.IntValue
+            )
+            .WithHitFx(null, "res://Tifa/sfx/punch_hit_1.wav")
+            .Execute(choiceContext);
+        }
+
         CenterCardCinematic.End(RunManager.Instance.NetService.NetId);
     }
 
@@ -90,19 +128,27 @@ public class ZanganCombo() : TifaCard(3, CardType.Attack,
     {
         DynamicVars.Damage.UpgradeValueBy(1m);
     }
-    
+
     public override Task AfterCardEnteredCombat(CardModel card)
     {
         if (card != this)
         {
             return Task.CompletedTask;
         }
+
         if (base.IsClone)
         {
             return Task.CompletedTask;
         }
-        int amount = CombatManager.Instance.History.CardPlaysFinished.Count((CardPlayFinishedEntry e) => e.CardPlay.Card.Type == CardType.Attack && e.CardPlay.Player == base.Owner && e.HappenedThisTurn(base.CombatState));
+
+        int amount = CombatManager.Instance.History.CardPlaysFinished
+            .Count((CardPlayFinishedEntry e) =>
+                e.CardPlay.Card.Type == CardType.Attack &&
+                e.CardPlay.Player == base.Owner &&
+                e.HappenedThisTurn(base.CombatState));
+
         ReduceCostBy(amount);
+
         return Task.CompletedTask;
     }
 
@@ -112,11 +158,14 @@ public class ZanganCombo() : TifaCard(3, CardType.Attack,
         {
             return Task.CompletedTask;
         }
+
         if (cardPlay.Card.Type != CardType.Attack)
         {
             return Task.CompletedTask;
         }
+
         ReduceCostBy(1);
+
         return Task.CompletedTask;
     }
 

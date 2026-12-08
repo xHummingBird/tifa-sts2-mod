@@ -18,7 +18,14 @@ public static class TifaAssets
     private const string BlueHitVfxPath = "res://Tifa/scenes/vfx/hit_blue.tscn";
     private const string YellowHitVfxPath = "res://Tifa/scenes/vfx/hit_yellow.tscn";
     
-
+    public static bool IsTifaInRun(IRunState runState)
+    {
+        return runState?.Players?.Any(
+            p => p?.Character is Tifa.TifaCode.Character.Tifa
+        ) ?? false;
+    }
+    
+    
     public static PackedScene? TifaScene
     {
         get
@@ -91,9 +98,7 @@ public static class TifaAfterActEnteredPreloadPatch
     [HarmonyPrefix]
     public static void Prefix(IRunState runState)
     {
-        var player = runState?.Players?.FirstOrDefault();
-
-        if (player?.Character is not Character.Tifa)
+        if (!TifaAssets.IsTifaInRun(runState))
             return;
 
         GD.Print("AfterActEntered: Tifa detected → preloading");
@@ -109,9 +114,7 @@ public static class TifaAfterRoomEnteredPreloadPatch
     [HarmonyPrefix]
     public static void Prefix(IRunState runState, AbstractRoom room)
     {
-        var player = runState?.Players?.FirstOrDefault();
-
-        if (player?.Character is not Character.Tifa)
+        if (!TifaAssets.IsTifaInRun(runState))
             return;
 
         GD.Print($"AfterRoomEntered: Tifa detected → preloading. Room = {room.GetType().Name}");

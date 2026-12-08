@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using BaseLib.Extensions;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Relics;
@@ -16,6 +17,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 using MegaCrit.Sts2.Core.Rooms;
+using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 using Tifa.TifaCode.Extensions;
@@ -125,6 +127,40 @@ public abstract class ComboRelicBase : TifaRelic
             null,
             base.Owner.Creature,
             null);
+        
+        var room = Owner.RunState.CurrentRoom;
+
+        if (!room.RoomType.IsCombatRoom())
+            return;
+        
+        if (!LocalContext.IsMe(Owner))
+            return;
+        
+        BattleTheme.Play(
+            RunManager.Instance.NetService.NetId,
+            Owner.RunState.CurrentActIndex + 1,
+            room.RoomType);
+    }
+    
+    public override async Task AfterCombatVictory(
+        CombatRoom room)
+    {
+        Creature? creature = Owner?.Creature;
+    
+        if (creature == null)
+            return;
+    
+        // Only the client controlling Tidus runs local visuals/audio.
+        if (!LocalContext.IsMe(creature))
+            return;
+        
+        // Only boss combats play the fanfare and delay Tidus's rewards.
+        bool isBoss =
+            room.RoomType == RoomType.Boss;
+        
+        BattleTheme.PlayVictoryFanfare(
+            RunManager.Instance.NetService.NetId,
+            isBoss);
     }
     
     private int GetStartingComboFromRelics()

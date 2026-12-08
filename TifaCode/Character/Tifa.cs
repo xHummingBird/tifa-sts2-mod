@@ -20,6 +20,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Nodes;
+using MegaCrit.Sts2.Core.Nodes.Audio;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Screens.CardSelection;
@@ -446,4 +447,40 @@ public class Tifa : PlaceholderCharacterModel
             return result;
         }
     }
+    
+    [HarmonyPatch(
+        typeof(NAudioManager),
+        nameof(NAudioManager.PlayMusic))]
+    public static class TifaGameOverMusicPatch
+    {
+        [HarmonyPrefix]
+        public static bool Prefix(string music)
+        {
+            // Only intercept the vanilla game-over music.
+            if (music != "event:/temp/sfx/game_over")
+                return true;
+
+            if (RunManager.Instance == null)
+                return true;
+
+            var runState = RunManager.Instance.DebugOnlyGetState();
+
+            if (runState == null)
+                return true;
+
+            var localPlayer = LocalContext.GetMe(runState);
+
+            if (localPlayer?.Character is not Tifa)
+                return true;
+
+            if (!TifaConfig.EnableCustomGameOverMusic)
+                return true;
+
+            BattleTheme.PlayGameOverTheme();
+
+            // Skip vanilla game-over music.
+            return false;
+        }
+    }
 }
+

@@ -44,7 +44,7 @@ public class Divekick() : TifaCard(1, CardType.Attack,
         if (ownerCreature != null && tifa != null)
         {
             CenterCardCinematic.Start(RunManager.Instance.NetService.NetId);
-            await tifa.DashTo(ownerCreature, play.Target, distance: 300f);
+            await tifa.DashTo(ownerCreature, play.Target, 0.2F, distance: 300f);
             AudioHelper.PlayRandomAttackHard();
             tifa.PlayAnimation(ownerCreature, "divekick");
             await Task.Delay((int)(0.333f * 1000f));
@@ -54,7 +54,7 @@ public class Divekick() : TifaCard(1, CardType.Attack,
                 .WithHitFx(null, "res://Tifa/sfx/kick_hit_1.wav")
                 .Execute(choiceContext);
             await Task.Delay(170);
-            await tifa.Retreat(ownerCreature);
+            await tifa.Retreat(ownerCreature, duration: 0.2F);
             CenterCardCinematic.End(RunManager.Instance.NetService.NetId);
         }
         else

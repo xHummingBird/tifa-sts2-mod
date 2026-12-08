@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cd00l47llenif"
+path="res://.godot/imported/1-07 - Scorpion Sentinel.mp3-1590e6bdc035a95c5e4d60adee0ed48e.mp3str"
+
+[deps]
+
+source_file="res://Tifa/music/1-07 - Scorpion Sentinel.mp3"
+dest_files=["res://.godot/imported/1-07 - Scorpion Sentinel.mp3-1590e6bdc035a95c5e4d60adee0ed48e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
