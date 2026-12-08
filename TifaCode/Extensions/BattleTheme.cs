@@ -16,8 +16,8 @@ public static class BattleTheme
     private const string MusicBus = "bus:/master/music";
 
     private const float MusicVolume = -10f;
-    private const float FanfareVolume = -10f;
-    private const float GameOverVolume = -10f;
+    private const float FanfareVolume = -11f;
+    private const float GameOverVolume = -11f;
 
     private static bool _vanillaMusicMuted;
     private static float _savedMusicBusVolume = 1f;

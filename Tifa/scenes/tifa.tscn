@@ -4283,7 +4283,6 @@ tracks/13/keys = {
 
 [sub_resource type="Animation" id="Animation_rmj3g"]
 resource_name = "sonic_combo"
-length = 0.867
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -4291,7 +4290,7 @@ tracks/0/path = NodePath("Visuals/attack:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333),
+"times": PackedFloat32Array(0, 0.033333335, 0.1, 0.16666667, 0.2, 0.23333333, 0.26666665, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.5333333, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [ExtResource("5_lfcgu"), ExtResource("6_oxypp"), ExtResource("7_pribk"), ExtResource("8_mk226"), ExtResource("9_k4ck4"), ExtResource("10_tat3y"), ExtResource("11_kj3fk"), ExtResource("12_yjcuw"), ExtResource("13_omiu4"), ExtResource("14_yceg2"), ExtResource("15_hbwpr"), ExtResource("16_5ywbs"), ExtResource("17_h0m0g"), ExtResource("18_xjjkv"), ExtResource("87_5jnvd"), ExtResource("88_211hm"), ExtResource("78_rmj3g"), ExtResource("79_vip4n"), ExtResource("80_03i21"), ExtResource("81_acpn2"), ExtResource("82_wq732"), ExtResource("83_vvono"), ExtResource("84_0wth0"), ExtResource("85_dx0ww"), ExtResource("86_q5xxs"), ExtResource("19_yaa8p")]
@@ -4303,7 +4302,7 @@ tracks/1/path = NodePath("Visuals/attack:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665),
+"times": PackedFloat32Array(0, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [Vector2(129, -115), Vector2(67, -115), Vector2(39, -115), Vector2(25, -115), Vector2(12, -115), Vector2(-22, -115), Vector2(-73, -115), Vector2(-84, -115)]
@@ -5448,7 +5447,7 @@ tracks/12/keys = {
 
 [sub_resource type="Animation" id="Animation_vip4n"]
 resource_name = "zangan_combo"
-length = 1.667
+length = 2.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -5456,7 +5455,7 @@ tracks/0/path = NodePath("Visuals/attack:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8333333, 0.9, 0.96666664, 1.0333333, 1.0666666, 1.0999999, 1.1666665, 1.2333333, 1.3, 1.3666667, 1.4333333, 1.5, 1.5666667, 1.6, 1.6333333),
+"times": PackedFloat32Array(0, 0.03333333, 0.1, 0.16666667, 0.2, 0.23333333, 0.26666665, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.5333333, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.9, 0.96666664, 1.0333333, 1.0999999, 1.1333332, 1.1666665, 1.2333331, 1.3, 1.3666666, 1.4333334, 1.5, 1.5666666, 1.6333334, 1.6666667, 1.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [ExtResource("5_lfcgu"), ExtResource("6_oxypp"), ExtResource("7_pribk"), ExtResource("8_mk226"), ExtResource("9_k4ck4"), ExtResource("10_tat3y"), ExtResource("11_kj3fk"), ExtResource("12_yjcuw"), ExtResource("13_omiu4"), ExtResource("14_yceg2"), ExtResource("15_hbwpr"), ExtResource("16_5ywbs"), ExtResource("17_h0m0g"), ExtResource("18_xjjkv"), ExtResource("87_5jnvd"), ExtResource("88_211hm"), ExtResource("90_tx28x"), ExtResource("91_fjgas"), ExtResource("92_cfnti"), ExtResource("93_0bdhi"), ExtResource("94_arngq"), ExtResource("95_45mi4"), ExtResource("96_7w7il"), ExtResource("97_4fyti"), ExtResource("98_ybjb7"), ExtResource("99_ldms5"), ExtResource("100_7k6yt"), ExtResource("101_fnbd7"), ExtResource("102_m3dke"), ExtResource("103_ej7hw"), ExtResource("104_y2l47"), ExtResource("105_oqkbr"), ExtResource("106_7dgcg"), ExtResource("107_c2lm6"), ExtResource("108_pi3j8"), ExtResource("109_o0dmq"), ExtResource("77_tx28x"), ExtResource("110_3aa64"), ExtResource("111_76tfm")]
@@ -5468,7 +5467,7 @@ tracks/1/path = NodePath("Visuals/attack:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.76666665, 1.4333333, 1.5666667, 1.567),
+"times": PackedFloat32Array(0, 0.5, 0.5333333, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.8333333, 1.5, 1.6333334, 1.6336668),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [Vector2(129, -115), Vector2(35, -115), Vector2(-11, -115), Vector2(-85, -115), Vector2(43, -238), Vector2(-58, -238), Vector2(-86, -238), Vector2(-102, -238), Vector2(-113, -238), Vector2(-76, -238), Vector2(112, -287), Vector2(104, -287)]
